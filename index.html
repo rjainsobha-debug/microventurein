@@ -869,6 +869,139 @@
       }
       h1 { font-size: 2.35rem; }
     }
+
+    .cta-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .urgency-bar {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #fff6f2;
+      color: #b45309;
+      font-weight: 800;
+      border: 1px solid #fde6d7;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .trust-pill {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .inline-cta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lead-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 18px 36px rgba(29,158,117,0.34);
+      z-index: 1200;
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .sticky-mobile-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255,255,255,0.98);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: none;
+      z-index: 1190;
+      backdrop-filter: blur(10px);
+    }
+
+    .sticky-mobile-cta .btn { width: 100%; }
+
+    .lead-popup {
+      position: fixed;
+      right: 18px;
+      bottom: 90px;
+      width: min(360px, calc(100vw - 36px));
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 24px 50px rgba(20, 33, 28, 0.18);
+      padding: 22px;
+      z-index: 1180;
+      display: none;
+    }
+
+    .lead-popup.show { display: block; animation: fadeIn 0.35s ease; }
+    .lead-popup p { margin: 0 0 14px; color: var(--muted); }
+    .lead-popup .close-popup {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 88px;
+      transform: translateX(-50%) translateY(16px);
+      background: #14211c;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 999px;
+      box-shadow: 0 16px 40px rgba(20,33,28,0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 1300;
+      font-weight: 700;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
   </style>
 </head>
 <body>
@@ -922,8 +1055,14 @@
             <h1>Small starts.<br>Big futures.</h1>
             <p class="lead">microventure.in helps everyday Indians discover local micro-businesses, build profitable side hustles, and learn micro-investing with clarity, confidence, and practical tools.</p>
             <div class="hero-actions">
-              <button class="btn btn-primary nav-trigger" data-page="explore">Explore local ventures</button>
-              <button class="btn btn-secondary nav-trigger" data-page="invest">Try the SIP calculator</button>
+              <button class="btn btn-primary" type="button" onclick="openWhatsApp('Hi, I want to explore how microventure.in can help me start earning better.')">💬 Talk to an advisor</button>
+              <button class="btn btn-secondary nav-trigger" data-page="invest">📈 Start investing from ₹100</button>
+            </div>
+            <div class="urgency-bar">🔥 Free starter guidance slots open today</div>
+            <div class="trust-strip">
+              <div class="trust-pill">5,000+ earners inspired</div>
+              <div class="trust-pill">India-first practical ideas</div>
+              <div class="trust-pill">Begin from ₹100/month</div>
             </div>
             <div class="hero-badges">
               <span class="badge">Made for students, solopreneurs, families, and first-time investors</span>
@@ -1138,6 +1277,7 @@
             <form class="newsletter-form" id="newsletterForm">
               <input class="input" type="text" name="name" placeholder="Your name" required>
               <input class="input" type="email" name="email" placeholder="Email address" required>
+              <input class="input" type="tel" name="phone" placeholder="WhatsApp number" required>
               <select class="select" name="interest" required>
                 <option value="">What interests you most?</option>
                 <option>Local businesses</option>
@@ -1207,6 +1347,11 @@
                   <strong id="futureValue">₹2,32,339</strong>
                 </div>
               </div>
+              <div class="cta-stack">
+                <button class="btn btn-primary" type="button" id="startSipPlanBtn">Start this plan now</button>
+                <button class="btn btn-secondary" type="button" onclick="openWhatsApp('Hi, I want help choosing a beginner-friendly investment plan.')">Talk to an advisor</button>
+              </div>
+              <div class="lead-note">Your estimate is a learning tool. Use WhatsApp to get a simple starter plan based on your budget.</div>
             </div>
 
             <div class="education-grid">
@@ -1243,7 +1388,7 @@
               <h2>Stories, questions, and lessons from people building in public</h2>
               <p class="lead">A simple space to exchange practical ideas, learn from mistakes, and stay motivated by seeing others start from where you are.</p>
             </div>
-            <button class="btn btn-primary" id="postStoryBtn">Post your story</button>
+            <div class="inline-cta"><button class="btn btn-primary" id="postStoryBtn">Post your story</button><button class="btn btn-secondary" type="button" onclick="openWhatsApp('Hi, I need guidance for my side hustle or micro-business idea.')">Get guidance for your idea</button></div>
           </div>
 
           <div class="thread-grid">
@@ -1356,6 +1501,7 @@
               <form class="contact-form" id="contactForm">
                 <input class="input" name="name" type="text" placeholder="Your name" required>
                 <input class="input" name="email" type="email" placeholder="Your email" required>
+                <input class="input" name="phone" type="tel" placeholder="Your WhatsApp number" required>
                 <input class="input" name="subject" type="text" placeholder="Subject" required>
                 <textarea class="textarea" name="message" rows="6" placeholder="Tell us what you would like to discuss" required></textarea>
                 <button class="btn btn-primary" type="submit">Send message</button>
@@ -1393,6 +1539,24 @@
       </div>
     </div>
   </footer>
+  <div class="lead-popup" id="leadPopup" aria-live="polite">
+    <button class="close-popup" type="button" aria-label="Close" onclick="closeLeadPopup()">×</button>
+    <div class="eyebrow">Free starter plan</div>
+    <h3>Want a simple earning or investing roadmap?</h3>
+    <p>Get a quick WhatsApp conversation with next steps tailored for a side hustle, local business, or beginner SIP plan.</p>
+    <div class="cta-stack">
+      <button class="btn btn-primary" type="button" onclick="openWhatsApp('Hi, I want a free starter plan from microventure.in.')">Get free plan</button>
+      <button class="btn btn-secondary" type="button" onclick="openPage('explore')">Explore first</button>
+    </div>
+  </div>
+
+  <a href="javascript:void(0)" class="whatsapp-float" aria-label="Chat on WhatsApp" onclick="openWhatsApp('Hi, I came from microventure.in and want to know more.')">💬</a>
+
+  <div class="sticky-mobile-cta">
+    <button class="btn btn-primary" type="button" onclick="openWhatsApp('Hi, I want help from microventure.in.')">Talk on WhatsApp</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
     const pages = ['home', 'explore', 'hub', 'invest', 'community', 'about'];
@@ -1544,8 +1708,9 @@
           </div>
           <div class="listing-footer">
             <span class="muted">Built for steady, small-scale execution</span>
-            <span class="link-arrow">View profile →</span>
+            <button class="btn btn-secondary" type="button" onclick="captureExploreLead('${v.title}','${v.category}','${v.location}')">Get details</button>
           </div>
+          <div class="lead-note">Connect on WhatsApp to discuss setup, sourcing, and first-customer strategy.</div>
         </article>
       `).join('');
 
@@ -1588,7 +1753,7 @@
           <p class="muted">${article.summary}</p>
           <div class="article-footer">
             <span class="muted">Designed for practical action</span>
-            <span class="link-arrow">Read article →</span>
+            <button class="btn btn-secondary" type="button" onclick="captureArticleLead('${article.title}')">Get free hustle plan</button>
           </div>
         </article>
       `).join('');
@@ -1660,6 +1825,64 @@
       document.getElementById('storyForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
+    const TELEGRAM_BOT_TOKEN = 'PASTE_YOUR_TELEGRAM_BOT_TOKEN';
+    const TELEGRAM_CHAT_ID = 'PASTE_YOUR_CHAT_ID';
+    const WHATSAPP_NUMBER = '918882332050';
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    function sendToTelegram(message) {
+      if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN.includes('PASTE_') || !TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID.includes('PASTE_')) {
+        console.info('Telegram is not configured yet. Add your bot token and chat ID inside the script.');
+        return Promise.resolve(false);
+      }
+      return fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: message,
+          parse_mode: 'HTML'
+        })
+      }).then(() => true).catch(() => false);
+    }
+
+    function openWhatsApp(message) {
+      const encoded = encodeURIComponent(message || 'Hi, I came from microventure.in and want to know more.');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank');
+    }
+
+    function submitLeadMessage(message, toastMessage, openWA = false) {
+      sendToTelegram(message);
+      if (openWA) {
+        const plain = message.replace(/<[^>]*>/g, '').replace(/\n\s+/g, '\n').trim();
+        openWhatsApp(plain);
+      }
+      showToast(toastMessage || 'Thanks. Your request has been captured.');
+    }
+
+    function captureExploreLead(title, category, location) {
+      submitLeadMessage(`🚀 <b>Explore lead</b>\n\nBusiness: ${title}\nCategory: ${category}\nLocation: ${location}\nSource: Explore page`, `Lead captured for ${title}. Opening WhatsApp…`, true);
+    }
+
+    function captureArticleLead(title) {
+      submitLeadMessage(`📚 <b>Side hustle content lead</b>\n\nArticle interest: ${title}\nSource: Side Hustle Hub`, 'Nice choice. Opening WhatsApp for your free hustle plan…', true);
+    }
+
+    function captureSipLead() {
+      submitLeadMessage(`📈 <b>Investment lead</b>\n\nMonthly SIP: ${monthlySipValue.textContent}\nExpected return: ${annualReturnValue.textContent}\nTime horizon: ${investmentYearsValue.textContent}\nProjected future value: ${futureValue.textContent}`, 'Investment plan captured. Opening WhatsApp…', true);
+    }
+
+    function closeLeadPopup() {
+      document.getElementById('leadPopup').classList.remove('show');
+    }
+
     function bindSuccessForm(formId, successId, onSubmit) {
       const form = document.getElementById(formId);
       const success = document.getElementById(successId);
@@ -1672,8 +1895,16 @@
       });
     }
 
-    bindSuccessForm('newsletterForm', 'newsletterSuccess');
-    bindSuccessForm('contactForm', 'contactSuccess');
+    bindSuccessForm('newsletterForm', 'newsletterSuccess', formData => {
+      const message = `📩 <b>Newsletter signup</b>\n\nName: ${formData.get('name')}\nEmail: ${formData.get('email')}\nPhone: ${formData.get('phone')}\nInterest: ${formData.get('interest')}`;
+      submitLeadMessage(message, 'Thanks for joining. Your weekly hustle note is on the list.');
+    });
+
+    bindSuccessForm('contactForm', 'contactSuccess', formData => {
+      const message = `📞 <b>New contact enquiry</b>\n\nName: ${formData.get('name')}\nEmail: ${formData.get('email')}\nPhone: ${formData.get('phone')}\nSubject: ${formData.get('subject')}\nMessage: ${formData.get('message')}`;
+      submitLeadMessage(message, 'Thanks for reaching out. Your message has been captured successfully.', true);
+    });
+
     bindSuccessForm('storyForm', 'storySuccess', formData => {
       const name = formData.get('name');
       const stage = formData.get('stage');
@@ -1686,7 +1917,15 @@
         preview: story
       });
       renderThreads();
+      const message = `🔥 <b>New community story</b>\n\nName: ${name}\nStage: ${stage}\nStory: ${story}`;
+      submitLeadMessage(message, 'Your story has been shared in the community preview below.');
     });
+
+    document.getElementById('startSipPlanBtn').addEventListener('click', captureSipLead);
+
+    setTimeout(() => {
+      document.getElementById('leadPopup').classList.add('show');
+    }, 9000);
 
     openPage(window.location.hash.replace('#', '') || 'home', false);
   </script>
